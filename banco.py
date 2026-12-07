@@ -1,49 +1,60 @@
-
 import mysql.connector
 
-
-def conectar():
-    return mysql.connector.connect(
-        host="127.0.0.1",
-        port=3306,
-        user="root",
-        password="",
-        database="smartpark",
-    )
-
-
-def executar(sql, valores=()):
-    try:
-        conexao = conectar()
-        cursor = conexao.cursor()
-        cursor.execute(sql, valores)
-        conexao.commit()
-        conexao.close()
-    except Exception as erro:
-        print("\nErro ao gravar no MySQL:", erro)
-
+import conexao as c
 
 def carregar_estado():
+
     try:
-        conexao = conectar()
-        cursor = conexao.cursor()
-        cursor.execute("SELECT vagas_ocupadas, total_entradas, total_saidas, faturamento FROM estado WHERE id_estado = 1")
+        conn = c.Conectar_banco("127.0.0.1","root","",3306,"smartpark")
+        cursor = conn.cursor()
+        sql = "select vagas_ocupadas, total_entradas, total_saidas, faturamento from estado where id_estado=1"
+        cursor.execute(sql)
         linha = cursor.fetchone()
-        conexao.close()
+        cursor.close()
+        conn.close()
         return linha[0], linha[1], linha[2], float(linha[3])
-    except Exception as erro:
-        print("\nNão foi possível conectar ao MySQL:", erro)
+    except mysql.connector.Error as err:
+        print(err)
 
+def salvar_estado(ocupadas,entradas,saidas,faturamento):
 
-def salvar_estado(ocupadas, entradas, saidas, faturamento):
-    executar("UPDATE estado SET vagas_ocupadas = %s, total_entradas = %s, total_saidas = %s, faturamento = %s WHERE id_estado = 1",
-             (ocupadas, entradas, saidas, faturamento))
+    try:
+        conn = c.Conectar_banco("127.0.0.1","root","",3306,"smartpark")
+        cursor = conn.cursor()
+        sql = "update estado set vagas_ocupadas=%s, total_entradas=%s, total_saidas=%s, faturamento=%s where id_estado=1"
+        valores = (ocupadas,entradas,saidas,faturamento)
+        cursor.execute(sql,valores)
+        conn.commit()
+        cursor.close()
+        conn.close()
+    except mysql.connector.Error as err:
+        print(err)
 
+def registrar_movimentacao(tipo,horas,valor):
 
-def registrar_movimentacao(tipo, horas=None, valor=0.0):
-    executar("INSERT INTO movimentacoes (tipo, horas, valor, data) VALUES (%s, %s, %s, CURDATE())", (tipo, horas, valor))
-
+    try:
+        conn = c.Conectar_banco("127.0.0.1","root","",3306,"smartpark")
+        cursor = conn.cursor()
+        sql = "insert into movimentacoes (tipo, horas, valor, data) values (%s, %s, %s, curdate())"
+        valores = (tipo,horas,valor)
+        cursor.execute(sql,valores)
+        conn.commit()
+        cursor.close()
+        conn.close()
+    except mysql.connector.Error as err:
+        print(err)
 
 def deletar_historico():
-    executar("DELETE FROM movimentacoes")
-    executar("UPDATE estado SET vagas_ocupadas = 0, total_entradas = 0, total_saidas = 0, faturamento = 0 WHERE id_estado = 1")
+
+    try:
+        conn = c.Conectar_banco("127.0.0.1","root","",3306,"smartpark")
+        cursor = conn.cursor()
+        sql = "delete from movimentacoes"
+        cursor.execute(sql)
+        sql = "update estado set vagas_ocupadas=0, total_entradas=0, total_saidas=0, faturamento=0 where id_estado=1"
+        cursor.execute(sql)
+        conn.commit()
+        cursor.close()
+        conn.close()
+    except mysql.connector.Error as err:
+        print(err)

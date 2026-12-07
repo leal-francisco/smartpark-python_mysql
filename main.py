@@ -47,7 +47,7 @@ def main():
                 if nova_ocupacao > ocupadas:
                     entradas += 1
                     db.salvar_estado(nova_ocupacao, entradas, saidas, faturamento)
-                    db.registrar_movimentacao("ENTRADA")
+                    db.registrar_movimentacao("ENTRADA", None, 0)
                 ocupadas = nova_ocupacao
             case 2:
                 horas = mov.registrar_saida(ocupadas)
