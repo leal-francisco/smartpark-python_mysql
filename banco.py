@@ -30,13 +30,13 @@ def salvar_estado(ocupadas,entradas,saidas,faturamento):
     except mysql.connector.Error as err:
         print(err)
 
-def registrar_movimentacao(tipo,horas,valor):
+def registrar_movimentacao(tipo,placa,modelo,horas,valor):
 
     try:
         conn = c.Conectar_banco("127.0.0.1","root","",3306,"smartpark")
         cursor = conn.cursor()
-        sql = "insert into movimentacoes (tipo, horas, valor, data) values (%s, %s, %s, curdate())"
-        valores = (tipo,horas,valor)
+        sql = "insert into movimentacoes (tipo, placa, modelo, horas, valor, data) values (%s, %s, %s, %s, %s, curdate())"
+        valores = (tipo,placa,modelo,horas,valor)
         cursor.execute(sql,valores)
         conn.commit()
         cursor.close()

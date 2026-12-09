@@ -11,7 +11,7 @@ Na Fase 01 os dados ficavam só na memória. Na Fase 02 o sistema foi integrado 
 - Arthur pontes
 
 ## Funcionalidades
-1. Registrar entrada de veículo (bloqueia quando o estacionamento está lotado)
+1. Registrar entrada de veículo com placa e modelo (bloqueia quando o estacionamento está lotado)
 2. Registrar saída com cálculo da cobrança e comprovante
 3. Consultar vagas disponíveis e taxa de ocupação
 4. Consultar faturamento (total, quantidade de saídas e média por saída)
@@ -29,7 +29,7 @@ Banco `smartpark`, com duas tabelas:
 | Tabela | O que guarda |
 |---|---|
 | `estado` | Uma única linha com as vagas ocupadas, o total de entradas, o total de saídas e o faturamento |
-| `movimentacoes` | O histórico de cada entrada e saída (tipo, horas, valor cobrado e data) |
+| `movimentacoes` | O histórico de cada entrada e saída (tipo, placa, modelo, horas, valor cobrado e data) |
 
 Operações CRUD usadas (arquivo `banco.py`):
 

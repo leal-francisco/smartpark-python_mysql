@@ -46,8 +46,10 @@ def main():
                 nova_ocupacao = mov.registrar_entrada(ocupadas)
                 if nova_ocupacao > ocupadas:
                     entradas += 1
+                    placa = input("Placa do veículo: ")
+                    modelo = input("Modelo do veículo: ")
                     db.salvar_estado(nova_ocupacao, entradas, saidas, faturamento)
-                    db.registrar_movimentacao("ENTRADA", None, 0)
+                    db.registrar_movimentacao("ENTRADA", placa, modelo, None, 0)
                 ocupadas = nova_ocupacao
             case 2:
                 horas = mov.registrar_saida(ocupadas)
@@ -56,9 +58,11 @@ def main():
                     ocupadas = mov.liberar_vaga(ocupadas)
                     saidas += 1
                     faturamento = fin.acrescentar_faturamento(faturamento, valor)
+                    placa = input("Placa do veículo: ")
+                    modelo = input("Modelo do veículo: ")
                     mov.emitir_comprovante(horas, valor)
                     db.salvar_estado(ocupadas, entradas, saidas, faturamento)
-                    db.registrar_movimentacao("SAIDA", horas, valor)
+                    db.registrar_movimentacao("SAIDA", placa, modelo, horas, valor)
             case 3:
                 rel.mostrar_vagas(ocupadas)
             case 4:
